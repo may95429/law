@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>卓越商務法律事務所 | Global Corporate Law</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-blue: #1a2b3c;
+        --accent-gold: #c5a059;
+        --ice-gray: #f4f7f9;
+      }
+
+      body {
+        font-family: "Noto Sans TC", sans-serif;
+        background-color: var(--ice-gray);
+        scroll-behavior: smooth;
+      }
+
+      .serif {
+        font-family: "Noto Serif TC", serif;
+      }
+
+      /* Hero Section 背景與濾鏡 */
+      .hero-bg {
+        position: relative;
+        background-image: url("./assets/images/hero-homo.webp");
+        background-size: cover;
+        background-position: center;
+        height: 90vh;
+        display: flex;
+        align-items: center;
+      }
+
+      /* 關鍵：60% 深海權威藍濾鏡 */
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(26, 43, 60, 0.9) 0%,
+          rgba(26, 43, 60, 0.6) 100%
+        );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* 古銅金按鈕 */
+      .btn-gold {
+        background-color: var(--accent-gold);
+        color: white;
+        padding: 12px 32px;
+        transition: all 0.3s ease;
+        letter-spacing: 1px;
+        border: 1px solid var(--accent-gold);
+      }
+
+      .btn-gold:hover {
+        background-color: transparent;
+        color: var(--accent-gold);
+      }
+
+      /* 導航欄毛玻璃效果 */
+      .nav-glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .font-serif-tc {
+        font-family: "Noto Serif TC", serif;
+      }
+      .font-sans-tc {
+        font-family: "Noto Sans TC", sans-serif;
+      }
+
+      /* Header 初始與滾動後的樣式 */
+      #main-header {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* 初始狀態：毛玻璃透明感 */
+      .header-transparent {
+        background-color: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* 滾動後狀態：深海藍實色 */
+      .header-scrolled {
+        background-color: #1a2b3c;
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        border-bottom: 1px solid #c5a059; /* 滾動後底部加一條細金線，更顯高級 */
+      }
+
+      .service-card {
+        background: white;
+        border-bottom: 4px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .service-card:hover {
+        border-bottom: 4px solid var(--accent-gold);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      /* 1. 律師團隊特殊樣式 */
+      .lawyer-card {
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      /* 統一裁切照片並預設黑白 */
+      .lawyer-img-wrapper {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+        background-color: #eee;
+      }
+
+      .lawyer-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(110%);
+        transition: all 0.6s ease;
+      }
+
+      /* 懸停時轉為高對比彩色 */
+      .lawyer-card:hover .lawyer-img {
+        filter: grayscale(0%) contrast(100%);
+        transform: scale(1.08);
+      }
+
+      /* 2. 服務流程引導線樣式 */
+      /* 步驟引導線 */
+      .process-line {
+        position: absolute;
+        top: 32px; /* 數字圖示高度 64px 的一半 */
+        left: 50px;
+        right: 50px;
+        height: 1px;
+        background-color: #e5e7eb;
+        z-index: 0;
+      }
+
+      .step-icon {
+        position: relative;
+        z-index: 10;
+        transition: all 0.3s ease;
+      }
+
+      .step-card:hover .step-icon {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      /* 表單輸入框自定義樣式 (Figma 推薦的 Bottom Border 樣式) */
+      .form-input {
+        border: none;
+        border-bottom: 1px solid #e5e7eb;
+        transition: all 0.3s ease;
+        background-color: transparent;
+        border-radius: 0;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-bottom-color: #c5a059;
+        padding-left: 8px;
+      }
+
+      /* 增加卡片的懸浮深度感 */
+      .contact-card {
+        box-shadow:
+          0 30px 60px -12px rgba(26, 43, 60, 0.12),
+          0 18px 36px -18px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 導航欄 
+    <nav
+      class="fixed w-full z-50 nav-glass px-8 py-4 flex justify-between items-center"
+    >
+      <div class="text-white text-2xl serif font-bold tracking-widest">
+        卓越 <span class="text-[#C5A059]">|</span> PREEMINENT LAW
+      </div>
+      <div
+        class="hidden md:flex space-x-8 text-sm text-gray-200 uppercase tracking-widest"
+      >
+        <a href="#" class="hover:text-[#C5A059] transition">專業領域</a>
+        <a href="#" class="hover:text-[#C5A059] transition">律師團隊</a>
+        <a href="#" class="hover:text-[#C5A059] transition">商務見解</a>
+        <a href="#" class="hover:text-[#C5A059] transition">聯繫我們</a>
+      </div>
+      <button
+        class="border border-[#C5A059] text-[#C5A059] px-4 py-2 text-xs hover:bg-[#C5A059] hover:text-white transition"
+      >
+        EN / 繁中
+      </button>
+    </nav>
+    -->
+    <header
+      id="main-header"
+      class="fixed top-0 left-0 w-full z-[100] py-6 px-8 header-transparent"
+    >
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+          <div
+            class="w-8 h-8 bg-[#C5A059] rotate-45 flex items-center justify-center"
+          >
+            <span class="text-white font-serif-tc -rotate-45 text-lg">Z</span>
+          </div>
+          <span
+            class="font-serif-tc text-xl font-bold text-white tracking-widest"
+            >卓越法律</span
+          >
+        </div>
+
+        <!-- 選單 -->
+        <nav class="hidden md:flex space-x-10">
+          <a
+            href="#"
+            class="font-sans-tc text-white hover:text-[#C5A059] transition-colors text-sm tracking-widest"
+            >服務範疇</a
+          >
+          <a
+            href="#"
+            class="font-sans-tc text-white hover:text-[#C5A059] transition-colors text-sm tracking-widest"
+            >合夥團隊</a
+          >
+          <a
+            href="#"
+            class="font-sans-tc text-white hover:text-[#C5A059] transition-colors text-sm tracking-widest"
+            >法律見解</a
+          >
+          <a
+            href="#"
+            class="font-sans-tc text-white hover:text-[#C5A059] transition-colors text-sm tracking-widest"
+            >聯繫我們</a
+          >
+        </nav>
+
+        <!-- CTA 按鈕 -->
+        <button
+          class="bg-[#C5A059] text-white px-6 py-2 rounded-sm font-sans-tc text-xs font-bold hover:bg-[#b08e4d] transition-all"
+        >
+          預約諮詢
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <header class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="container mx-auto px-8 hero-content">
+        <div class="max-w-3xl">
+          <p class="text-[#C5A059] text-lg mb-4 tracking-[0.3em] uppercase">
+            Corporate & Commercial Law
+          </p>
+          <h1 class="text-white text-5xl md:text-7xl serif leading-tight mb-8">
+            在變動的全球局勢下，<br />捍衛您的<span class="text-[#C5A059]"
+              >商務版圖</span
+            >
+          </h1>
+          <p class="text-gray-300 text-lg mb-10 leading-loose max-w-xl">
+            卓越律師事務所專注於跨國併購、知識產權佈局及複雜的商務訴訟。我們不只提供法律諮詢，更為您的企業策略提供核心價值。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#consult" class="btn-gold font-medium">預約首席諮詢</a>
+            <a
+              href="#services"
+              class="border border-white text-white px-8 py-3 hover:bg-white hover:text-[#1A2B3C] transition"
+              >探索服務範疇</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 服務區塊 (The Grid) -->
+    <section id="services" class="py-24 bg-[#F4F7F9]">
+      <div class="container mx-auto px-8">
+        <div class="flex justify-between items-end mb-16">
+          <div>
+            <h2 class="text-3xl serif text-[#1A2B3C] mb-4">核心法律服務</h2>
+            <div class="w-20 h-1 bg-[#C5A059]"></div>
+          </div>
+          <p class="text-gray-500 max-w-md">
+            針對不同規模的企業，提供從新創募資到跨國上市的全方位法律支援。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- 卡片 1 -->
+          <div class="service-card p-10">
+            <div class="text-[#C5A059] mb-6 text-3xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="currentColor"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM224,192H32V64H224V192Zm-80-64a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h56A8,8,0,0,1,144,128Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h56A8,8,0,0,1,144,160Zm40-64a12,12,0,1,1-12,12A12,12,0,0,1,184,96Z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#1A2B3C] mb-4">
+              跨國併購與投資 (M&A)
+            </h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              協助企業處理複雜的股權結構設計、盡職調查及談判流程。
+            </p>
+            <a
+              href="#"
+              class="text-sm font-bold text-[#C5A059] uppercase tracking-widest hover:underline"
+              >了解更多 →</a
+            >
+          </div>
+
+          <!-- 卡片 2 -->
+          <div class="service-card p-10">
+            <div class="text-[#C5A059] mb-6 text-3xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="currentColor"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M200,40H56A16,16,0,0,0,40,56V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,160H56V56H200V200Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,120Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm0-64a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,88Z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#1A2B3C] mb-4">
+              知識產權佈局 (IP)
+            </h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              全方位的商標、專利保護策略，確保企業技術領先優勢。
+            </p>
+            <a
+              href="#"
+              class="text-sm font-bold text-[#C5A059] uppercase tracking-widest hover:underline"
+              >了解更多 →</a
+            >
+          </div>
+
+          <!-- 卡片 3 -->
+          <div class="service-card p-10">
+            <div class="text-[#C5A059] mb-6 text-3xl">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                fill="currentColor"
+                viewBox="0 0 256 256"
+              >
+                <path
+                  d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200Z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#1A2B3C] mb-4">
+              企業法遵與顧問
+            </h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              提供年度法律顧問服務，協助處理日常合約與法務合規檢查。
+            </p>
+            <a
+              href="#"
+              class="text-sm font-bold text-[#C5A059] uppercase tracking-widest hover:underline"
+              >了解更多 →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊一：律師團隊介紹 (白底格線風) -->
+    <section id="team" class="py-24 border-t border-gray-100">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+          <div class="max-w-xl">
+            <h2 class="text-4xl serif text-[#1A2B3C] mb-4">合夥人團隊</h2>
+            <p class="text-gray-500 leading-relaxed">
+              我們匯集了來自全球頂尖法學院的法律專家，在跨國併購、資本市場及複雜訴訟領域擁有卓越的勝訴紀錄。
+            </p>
+          </div>
+          <div class="hidden md:block">
+            <div class="h-1 w-24 bg-[#C5A059]"></div>
+          </div>
+        </div>
+
+        <!-- 四欄格線布局 -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-l border-t border-gray-100"
+        >
+          <!-- 律師 1 -->
+          <div
+            class="lawyer-card p-8 border-r border-b border-gray-100 bg-white group hover:bg-[#F4F7F9]"
+          >
+            <div class="lawyer-img-wrapper mb-8 shadow-sm">
+              <img
+                src="./assets/images/partner1.webp"
+                alt="合夥律師"
+                class="lawyer-img"
+              />
+            </div>
+            <h3 class="text-2xl serif text-[#1A2B3C] mb-2">
+              張卓越
+              <span class="text-sm font-sans font-light text-gray-400"
+                >J.D.</span
+              >
+            </h3>
+            <p
+              class="text-[#C5A059] font-medium text-sm mb-4 tracking-widest uppercase"
+            >
+              Senior Partner
+            </p>
+            <ul class="text-xs text-gray-500 space-y-2">
+              <li>• 跨國企業併購專案負責人</li>
+              <li>• 紐約州、台灣執業律師</li>
+            </ul>
+          </div>
+
+          <!-- 律師 2 -->
+          <div
+            class="lawyer-card p-8 border-r border-b border-gray-100 bg-white group hover:bg-[#F4F7F9]"
+          >
+            <div class="lawyer-img-wrapper mb-8 shadow-sm">
+              <img
+                src="./assets/images/partner2.webp"
+                alt="合夥律師"
+                class="lawyer-img"
+              />
+            </div>
+            <h3 class="text-2xl serif text-[#1A2B3C] mb-2">
+              林法制
+              <span class="text-sm font-sans font-light text-gray-400"
+                >LL.M.</span
+              >
+            </h3>
+            <p
+              class="text-[#C5A059] font-medium text-sm mb-4 tracking-widest uppercase"
+            >
+              IP Strategist
+            </p>
+            <ul class="text-xs text-gray-500 space-y-2">
+              <li>• 專利佈局與矽谷科技法務</li>
+              <li>• 倫敦政經學院法學碩士</li>
+            </ul>
+          </div>
+
+          <!-- 律師 3 -->
+          <div
+            class="lawyer-card p-8 border-r border-b border-gray-100 bg-white group hover:bg-[#F4F7F9]"
+          >
+            <div class="lawyer-img-wrapper mb-8 shadow-sm">
+              <img
+                src="./assets/images/partner3.webp"
+                alt="合夥律師"
+                class="lawyer-img"
+              />
+            </div>
+            <h3 class="text-2xl serif text-[#1A2B3C] mb-2">
+              王商務
+              <span class="text-sm font-sans font-light text-gray-400"
+                >PH.D.</span
+              >
+            </h3>
+            <p
+              class="text-[#C5A059] font-medium text-sm mb-4 tracking-widest uppercase"
+            >
+              Finance Expert
+            </p>
+            <ul class="text-xs text-gray-500 space-y-2">
+              <li>• 金融合規與 IPO 審查顧問</li>
+              <li>• 前國際投資銀行首席法務</li>
+            </ul>
+          </div>
+
+          <!-- 律師 4 -->
+          <div
+            class="lawyer-card p-8 border-r border-b border-gray-100 bg-white group hover:bg-[#F4F7F9]"
+          >
+            <div class="lawyer-img-wrapper mb-8 shadow-sm">
+              <img
+                src="./assets/images/partner4.webp"
+                alt="合夥律師"
+                class="lawyer-img"
+              />
+            </div>
+            <h3 class="text-2xl serif text-[#1A2B3C] mb-2">
+              陳諮詢
+              <span class="text-sm font-sans font-light text-gray-400"
+                >J.D.</span
+              >
+            </h3>
+            <p
+              class="text-[#C5A059] font-medium text-sm mb-4 tracking-widest uppercase"
+            >
+              Labor Counsel
+            </p>
+            <ul class="text-xs text-gray-500 space-y-2">
+              <li>• 高階經理人勞資談判專家</li>
+              <li>• 企業內部合規與治理設計</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊二：服務流程 (商務效率風) -->
+    <section class="py-24 px-4 overflow-hidden bg-white">
+      <div class="max-w-7xl mx-auto">
+        <!-- 區塊標題 -->
+        <div class="text-center mb-20">
+          <h2 class="font-serif-tc text-4xl font-bold text-[#1A2B3C] mb-4">
+            商務諮詢標準化流程
+          </h2>
+          <p
+            class="font-sans-tc text-[#C5A059] tracking-[0.3em] text-sm uppercase font-bold"
+          >
+            Standardized Consulting Process
+          </p>
+          <div class="w-12 h-1 bg-[#C5A059] mx-auto mt-6"></div>
+        </div>
+
+        <!-- 流程容器 -->
+        <div class="relative">
+          <!-- 桌面端引導線 -->
+          <div class="hidden lg:block process-line"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <!-- 步驟 01 -->
+            <div class="step-card text-center group">
+              <div
+                class="step-icon w-16 h-16 bg-[#1A2B3C] rounded flex items-center justify-center mx-auto mb-8"
+              >
+                <span class="font-sans-tc text-2xl font-bold text-[#C5A059]"
+                  >01</span
+                >
+              </div>
+              <h3 class="font-serif-tc text-xl font-bold text-[#1A2B3C] mb-4">
+                初步需求溝通
+              </h3>
+              <p
+                class="font-sans-tc text-gray-500 text-sm leading-relaxed px-4"
+              >
+                深入了解客戶的核心訴求、企業背景及面臨的挑戰，建立初步信任。
+              </p>
+            </div>
+
+            <!-- 步驟 02 -->
+            <div class="step-card text-center group">
+              <div
+                class="step-icon w-16 h-16 bg-[#F3F4F6] rounded flex items-center justify-center mx-auto mb-8 border border-gray-100"
+              >
+                <span class="font-sans-tc text-2xl font-bold text-gray-400"
+                  >02</span
+                >
+              </div>
+              <h3 class="font-serif-tc text-xl font-bold text-[#1A2B3C] mb-4">
+                風險評估分析
+              </h3>
+              <p
+                class="font-sans-tc text-gray-500 text-sm leading-relaxed px-4"
+              >
+                由資深律師團隊針對專案進行多維度法律審查，精確鎖定潛在風險點。
+              </p>
+            </div>
+
+            <!-- 步驟 03 -->
+            <div class="step-card text-center group">
+              <div
+                class="step-icon w-16 h-16 bg-[#F3F4F6] rounded flex items-center justify-center mx-auto mb-8 border border-gray-100"
+              >
+                <span class="font-sans-tc text-2xl font-bold text-gray-400"
+                  >03</span
+                >
+              </div>
+              <h3 class="font-serif-tc text-xl font-bold text-[#1A2B3C] mb-4">
+                解決方案擬定
+              </h3>
+              <p
+                class="font-sans-tc text-gray-500 text-sm leading-relaxed px-4"
+              >
+                量身打造全方位的法律策略建議書，提供具體可執行的優化方案。
+              </p>
+            </div>
+
+            <!-- 步驟 04 -->
+            <div class="step-card text-center group">
+              <div
+                class="step-icon w-16 h-16 rounded flex items-center justify-center mx-auto mb-8 border border-gray-100 bg-[#C5A059] text-white"
+              >
+                <span class="font-sans-tc text-2xl font-bold e">04</span>
+              </div>
+              <h3 class="font-serif-tc text-xl font-bold text-[#1A2B3C] mb-4">
+                結案與後續追蹤
+              </h3>
+              <p
+                class="font-sans-tc text-gray-500 text-sm leading-relaxed px-4"
+              >
+                協助方案落地執行，並提供長期的法律合規監督，守護企業權益。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部的呼籲行動 -->
+        <div class="mt-24 text-center">
+          <p class="text-gray-400 italic text-sm mb-6">
+            "效率與精準，是我們對每一位企業客戶的承諾。"
+          </p>
+          <button
+            class="bg-[#1A2B3C] text-white px-10 py-4 hover:bg-[#C5A059] transition-all duration-300 tracking-widest text-sm"
+          >
+            即刻啟動專案評估
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部諮詢區
+    <footer id="consult" class="bg-[#1A2B3C] py-20">
+      <div class="container mx-auto px-8 text-center">
+        <h2 class="text-white text-3xl serif mb-6">
+          準備好啟動您的法律策略了嗎？
+        </h2>
+        <p class="text-gray-400 mb-10 max-w-2xl mx-auto">
+          我們的資深合夥律師將親自審視您的需求，提供最具競爭力的商務解決方案。
+        </p>
+        <form class="max-w-lg mx-auto grid grid-cols-1 gap-4 text-left">
+          <input
+            type="text"
+            placeholder="您的姓名 / 公司名稱"
+            class="bg-transparent border border-gray-600 p-3 text-white focus:border-[#C5A059] outline-none"
+          />
+          <input
+            type="email"
+            placeholder="電子郵件"
+            class="bg-transparent border border-gray-600 p-3 text-white focus:border-[#C5A059] outline-none"
+          />
+          <textarea
+            placeholder="初步諮詢需求描述"
+            rows="4"
+            class="bg-transparent border border-gray-600 p-3 text-white focus:border-[#C5A059] outline-none"
+          ></textarea>
+          <button type="submit" class="btn-gold font-bold">送出諮詢請求</button>
+        </form>
+      </div>
+    </footer>
+     -->
+    <!-- 聯繫我們區塊  -->
+    <section class="py-24 bg-[#F9FAFB] px-6">
+      <div
+        class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 items-start"
+      >
+        <!-- gap 從 20 縮減為 16 (64px) -->
+
+        <!-- 左側：聯繫資訊 (約 480px 寬) -->
+        <div class="lg:w-[40%]">
+          <div
+            class="inline-block px-3 py-1 bg-[#1A2B3C] text-[#C5A059] text-[10px] font-bold tracking-[0.3em] uppercase mb-6"
+          >
+            Connect
+          </div>
+          <h2
+            class="font-serif-tc text-4xl font-bold text-[#1A2B3C] mb-8 leading-tight text-nowrap"
+          >
+            讓法律成為您的<br />商務加速器
+          </h2>
+          <div class="w-12 h-1 bg-[#C5A059] mb-10"></div>
+          <p class="font-sans-tc text-gray-600 mb-12 leading-relaxed text-base">
+            卓越法律深知每項決策的重量。無論是跨國併購或年度合規顧問，我們都準備好為您提供精確的法律導航。
+          </p>
+
+          <div class="grid grid-cols-1 gap-8">
+            <div class="group cursor-pointer">
+              <div class="flex items-center space-x-4 mb-2">
+                <div
+                  class="w-6 h-px bg-[#C5A059] transition-all group-hover:w-10"
+                ></div>
+                <span
+                  class="font-sans-tc text-[10px] font-bold text-[#1A2B3C] tracking-widest uppercase"
+                  >總部地址</span
+                >
+              </div>
+              <p class="font-sans-tc text-gray-500 text-sm pl-10 italic">
+                台北 101 大樓 88 樓
+              </p>
+            </div>
+            <div class="group cursor-pointer">
+              <div class="flex items-center space-x-4 mb-2">
+                <div
+                  class="w-6 h-px bg-[#C5A059] transition-all group-hover:w-10"
+                ></div>
+                <span
+                  class="font-sans-tc text-[10px] font-bold text-[#1A2B3C] tracking-widest uppercase"
+                  >諮詢專線</span
+                >
+              </div>
+              <p class="font-sans-tc text-gray-500 text-sm pl-10 italic">
+                +886 2 2720 1234
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：諮詢表單 (約 650px 寬) -->
+        <div class="lg:w-[60%] w-full">
+          <div
+            class="bg-white p-8 md:p-14 contact-card rounded-sm border-t-4 border-[#C5A059]"
+          >
+            <h3
+              class="font-serif-tc text-2xl font-bold text-[#1A2B3C] mb-10 text-center tracking-tight"
+            >
+              預約專業諮詢
+            </h3>
+            <form action="#" class="space-y-10">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                <div class="flex flex-col">
+                  <label
+                    class="font-sans-tc text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2"
+                    >您的姓名</label
+                  >
+                  <input
+                    type="text"
+                    class="form-input py-2 font-sans-tc text-gray-700"
+                    placeholder="姓名"
+                  />
+                </div>
+                <div class="flex flex-col">
+                  <label
+                    class="font-sans-tc text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2"
+                    >公司職稱</label
+                  >
+                  <input
+                    type="text"
+                    class="form-input py-2 font-sans-tc text-gray-700"
+                    placeholder="職稱"
+                  />
+                </div>
+              </div>
+              <div class="flex flex-col">
+                <label
+                  class="font-sans-tc text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2"
+                  >企業電子信箱</label
+                >
+                <input
+                  type="email"
+                  class="form-input py-2 font-sans-tc text-gray-700"
+                  placeholder="email@company.com"
+                />
+              </div>
+              <div class="flex flex-col pb-4">
+                <label
+                  class="font-sans-tc text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2"
+                  >您感興趣的範疇</label
+                >
+                <select
+                  class="form-input py-2 font-sans-tc text-gray-500 cursor-pointer"
+                >
+                  <option>跨國商務合約</option>
+                  <option>智慧財產權佈局</option>
+                  <option>股權結構設計</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-[#1A2B3C] text-[#C5A059] py-5 font-sans-tc text-xs font-bold tracking-[0.4em] uppercase hover:bg-[#C5A059] hover:text-white transition-all duration-700 shadow-lg"
+              >
+                發送預約請求
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A2B3C] py-16 px-8 border-t border-gray-800">
+      <div
+        class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-gray-500 text-[10px] tracking-widest"
+      >
+        <p>© 2024 ALL RIGHTS RESERVED. 卓越法律事務所</p>
+        <div class="flex space-x-8 mt-6 md:mt-0 uppercase">
+          <a href="#" class="hover:text-[#C5A059] transition-colors"
+            >Privacy Policy</a
+          >
+          <a href="#" class="hover:text-[#C5A059] transition-colors"
+            >Terms of Use</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 監聽滾動事件
+      window.addEventListener("scroll", function () {
+        const header = document.getElementById("main-header");
+        if (window.scrollY > 50) {
+          header.classList.remove("header-transparent", "py-6");
+          header.classList.add("header-scrolled");
+        } else {
+          header.classList.remove("header-scrolled");
+          header.classList.add("header-transparent", "py-6");
+        }
+      });
+    </script>
+  </body>
+</html>

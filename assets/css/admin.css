@@ -1,0 +1,50 @@
+/* ===== Layout: no body scroll, scroll only inside main when needed ===== */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #f8f9fa;
+}
+
+/* ✅ 用 Flex 讓 navbar 高度自動扣除，不要寫死 56px */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* navbar 固定在上方（不需要設定高度） */
+.navbar {
+  flex: 0 0 auto;
+}
+
+/* 內容區撐滿剩餘高度 */
+.container-fluid {
+  flex: 1 1 auto;
+  min-height: 0; /* ✅ 很重要，避免子層 overflow 失效 */
+}
+
+/* row 撐滿 container-fluid 高度 */
+.admin-row {
+  height: 100%;
+  min-height: 0; /* ✅ 很重要 */
+}
+
+/* sidebar / main 撐滿 row 高度 */
+#sidebar-container,
+.sidebar {
+  height: 100%;
+}
+
+/* ✅ main 只有真的超過才滾，不會因為 navbar 高度誤差就出現捲軸 */
+main {
+  min-height: 0;          /* ✅ 很重要 */
+  overflow-y: auto;
+  box-sizing: border-box; /* ✅ padding 算在高度內 */
+  padding: 1.5rem !important; /* 跟 p-4 一致，統一由 CSS 控制 */
+}
+
+/* ===== Sidebar 登出按鈕位置微調 ===== */
+.logout-btn {
+  margin-bottom: 4rem; /* 往上移，數字可自行微調 */
+}
